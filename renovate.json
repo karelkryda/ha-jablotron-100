@@ -12,8 +12,8 @@
   },
   "packageRules": [
     {
-      "description": "Group all non-major updates, merged automatically once the required CI checks pass",
-      "matchUpdateTypes": ["minor", "patch"],
+      "description": "Group all non-major and digest updates, merged automatically once the required CI checks pass",
+      "matchUpdateTypes": ["minor", "patch", "digest"],
       "groupName": "all non-major",
       "groupSlug": "all-minor-patch",
       "automerge": true,
@@ -25,6 +25,16 @@
       "matchPackageNames": ["homeassistant", "pytest-homeassistant"],
       "groupName": "Home Assistant",
       "groupSlug": "home-assistant",
+      "automerge": false,
+      "draftPR": true
+    },
+    {
+      "description": "Keep Python on the version Home Assistant core runs (.python-version in home-assistant/core).",
+      "matchDepNames": ["python"],
+      "matchUpdateTypes": ["major", "minor"],
+      "groupName": "Python",
+      "groupSlug": "python",
+      "dependencyDashboardApproval": true,
       "automerge": false,
       "draftPR": true
     }
