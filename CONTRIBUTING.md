@@ -62,7 +62,7 @@ tests/
 .venv/bin/pytest tests/test_protocol.py
 ```
 
-Tests use `pytest-homeassistant-custom-component` for config flow tests and plain pytest for protocol codec tests.
+Tests use `pytest-homeassistant` for config flow tests and plain pytest for protocol codec tests.
 
 ## Protocol reverse engineering
 

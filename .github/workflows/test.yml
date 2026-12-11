@@ -7,17 +7,21 @@ on:
   pull_request:
     branches:
       - main
+    # Drafts skip every job, Renovate's included, until marked ready for review
+    types: [opened, synchronize, reopened, ready_for_review]
 
-permissions:
-  contents: read
+permissions: {}
 
 jobs:
   pytest:
     name: Tests
     runs-on: ubuntu-latest
+    if: github.event.pull_request.draft != true
     steps:
       - name: Checkout the repository
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
 
       - name: Set up Python
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0

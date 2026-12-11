@@ -1,0 +1,32 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:best-practices", ":separateMultipleMajorReleases"],
+  "draftPR": true,
+  "schedule": ["after 12pm on friday"],
+  "timezone": "Europe/Prague",
+  "labels": ["dependencies"],
+  "minimumReleaseAge": "3 days",
+  "osvVulnerabilityAlerts": true,
+  "dependencyDashboard": {
+    "osvVulnerabilitySummary": "all"
+  },
+  "packageRules": [
+    {
+      "description": "Group all non-major updates, merged automatically once the required CI checks pass",
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "all non-major",
+      "groupSlug": "all-minor-patch",
+      "automerge": true,
+      "automergeStrategy": "squash",
+      "draftPR": false
+    },
+    {
+      "description": "pytest-homeassistant pins the exact homeassistant release, so both move together. Draft PR, mark ready to run CI, merge manually.",
+      "matchPackageNames": ["homeassistant", "pytest-homeassistant"],
+      "groupName": "Home Assistant",
+      "groupSlug": "home-assistant",
+      "automerge": false,
+      "draftPR": true
+    }
+  ]
+}
